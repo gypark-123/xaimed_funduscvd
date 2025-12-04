@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL-FAS: 딥러닝 망막 심혈관 위험 평가</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 사용자 지정 스타일 */
+        :root {
+            --primary-blue: #00478c; /* 진한 남색 */
+            --secondary-teal: #00b894; /* 청록색 강조 */
+            --light-bg: #f5f7fa; /* 밝은 배경 */
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--light-bg);
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .text-primary-blue { color: var(--primary-blue); }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-secondary-teal { color: var(--secondary-teal); }
+        .border-secondary-teal { border-color: var(--secondary-teal); }
+        
+        /* 섹션 구분선 */
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-teal), var(--primary-blue));
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-eye text-2xl text-secondary-teal"></i>
+                <h1 class="text-2xl font-extrabold text-primary-blue tracking-tight">DL-FAS Solution</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#problem" class="text-gray-600 hover:text-primary-blue font-semibold transition">문제점 및 필요성</a>
+                <a href="#dlfas" class="text-gray-600 hover:text-primary-blue font-semibold transition">DL-FAS 소개</a>
+                <a href="#performance" class="text-gray-600 hover:text-primary-blue font-semibold transition">핵심 성능</a>
+                <a href="#implication" class="text-gray-600 hover:text-primary-blue font-semibold transition">임상적 의의</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-primary-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-secondary-teal text-lg font-semibold mb-3">Deep Learning Fundus Atherosclerosis Score</p>
+            <h2 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6">
+                안저 사진 한 장으로<br class="sm:hidden"> 심혈관 위험을 예측하다
+            </h2>
+            <p class="text-xl max-w-3xl mx-auto opacity-90">
+                서울대병원 연구팀이 개발한 딥러닝 기반 망막 검사 AI, DL-FAS를 통해 잠재적 고위험군을 조기에, 비침습적으로 정확히 선별합니다.
+            </p>
+            <div class="mt-8">
+                <a href="#dlfas" class="inline-block bg-secondary-teal text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300">
+                    DL-FAS 작동 원리 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. 심혈관질환 조기발견의 중요성과 기존 평가법의 한계 -->
+    <section id="problem" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-bold text-center mb-12 text-primary-blue">
+                심혈관질환 조기 발견의 필요성과 기존 평가의 한계
+            </h3>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 중요성 -->
+                <div class="bg-white p-8 rounded-xl shadow-xl border-t-4 border-secondary-teal">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-heart-pulse text-3xl text-secondary-teal"></i>
+                        <h4 class="text-2xl font-bold text-gray-800">CVD의 압도적 위험</h4>
+                    </div>
+                    <p class="text-lg">심혈관질환(CVD)은 <strong>전 세계 사망 원인 1위</strong>이며, 전체 사망의 **32%**를 차지합니다. 예방 및 조기 발견은 생존율 향상에 매우 중요합니다.</p>
+                </div>
+
+                <!-- 한계점 -->
+                <div class="bg-white p-8 rounded-xl shadow-xl border-t-4 border-primary-blue">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-exclamation-triangle text-3xl text-primary-blue"></i>
+                        <h4 class="text-2xl font-bold text-gray-800">기존 평가법의 구조적 한계</h4>
+                    </div>
+                    <ul class="list-disc ml-5 space-y-3 text-lg">
+                        <li><strong>경동맥 초음파:</strong> 죽상경화 확인 가능하나 고가 장비, 전문 인력 필요로 모든 검진자에게 적용 불가.</li>
+                        <li><strong>Framingham 점수(FRS):</strong> 위험인자 기반으로, 잠재적 죽상경화를 가진 사람의 위험을 <strong>과소평가</strong>하는 경향이 있음.</li>
+                        <li>관상동맥 석회화 CT 등 추가 검사 역시 예측력 향상에 제한적이라는 연구 결과 다수.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-10 text-center text-xl font-semibold text-gray-700">
+                👉 더 간편하고, 비침습적이며, 숨은 고위험군을 정확히 찾아낼 새로운 방법이 요구됩니다.
+            </p>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- 2. 연구 요약: Deep Learning 망막검사 점수(DL-FAS) -->
+    <section id="dlfas" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-bold text-center mb-12 text-secondary-teal">
+                DL-FAS: 딥러닝 망막 검사 점수
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <!-- DL-FAS 개요 -->
+                <div class="p-6 rounded-lg bg-gray-50 shadow-md">
+                    <h4 class="text-3xl font-bold text-primary-blue mb-4">🔹 DL-FAS 개요 및 활용</h4>
+                    <p class="text-lg mb-4">
+                        서울대병원 연구팀이 개발한 딥러닝 기반 망막 검사 AI입니다. 안저 사진 한 장만으로 경동맥 죽상경화 여부를 예측해 **DL-FAS 점수 (0~1)**로 표시합니다.
+                    </p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-700">
+                        <li>총 <strong>15,408명</strong>의 안저 이미지로 학습된 강력한 모델.</li>
+                        <li>비침습적 안저 사진만 사용하며, 추가 혈액검사/초음파 불필요.</li>
+                        <li>저비용으로 반복 검사에 매우 적합하며, 32,000명 이상의 대규모 코호트에서 검증 완료.</li>
+                    </ul>
+                </div>
+
+                <!-- 동작 원리 -->
+                <div class="p-6 rounded-lg bg-gray-50 shadow-md">
+                    <h4 class="text-3xl font-bold text-primary-blue mb-4">🔹 AI는 무엇을 보고 판단하는가?</h4>
+                    <p class="text-lg font-semibold mb-3">딥러닝 모델이 안저 혈관의 특징을 자동 분석합니다.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-microscope text-2xl text-secondary-teal mt-1"></i>
+                            <p><strong>분석 특징:</strong> 망막 혈관의 굵기, 분지(갈라짐) 패턴, 미세 병변 등.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-pin text-2xl text-secondary-teal mt-1"></i>
+                            <p><strong>Saliency Map (열지도) 분석:</strong> AI는 주로 망막 혈관과 시신경유두 주변에 집중하여 죽상경화 예측을 수행합니다. 붉게 표시된 영역이 예측에 중요한 시각적 특징입니다.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- 3. 성능 지표 및 핵심 결과 요약 -->
+    <section id="performance" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-bold text-center mb-12 text-primary-blue">
+                핵심 결과: DL-FAS의 성능 및 임상 지표
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- 진단 성능 -->
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <p class="text-5xl font-extrabold text-secondary-teal mb-2">0.713</p>
+                    <p class="text-xl font-semibold text-gray-700">AUROC (판별력)</p>
+                    <p class="mt-2 text-gray-600">FRS 등 기존 위험평가 단독보다 더 높은 예측 성능을 입증했습니다.</p>
+                </div>
+                <!-- 민감도 -->
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <p class="text-5xl font-extrabold text-primary-blue mb-2">89.1%</p>
+                    <p class="text-xl font-semibold text-gray-700">민감도 (Sensitivity)</p>
+                    <p class="mt-2 text-gray-600">죽상경화 가능성이 있는 사람을 놓치지 않는 데 유리하여, 선별검사로서 적합합니다.</p>
+                </div>
+                <!-- 재분류 성능 -->
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <p class="text-5xl font-extrabold text-secondary-teal mb-2">+29.5%p</p>
+                    <p class="text-xl font-semibold text-gray-700">NRI (위험군 재분류 성능)</p>
+                    <p class="mt-2 text-gray-600">FRS + DL-FAS 조합 시, 기존 FRS 단독 대비 위험군 재분류 성능이 크게 개선됩니다.</p>
+                </div>
+            </div>
+
+            <!-- 심혈관 사망 위험 예측 -->
+            <div class="mt-16 bg-white p-8 rounded-xl shadow-2xl">
+                <h4 class="text-3xl font-bold text-primary-blue mb-6 border-b pb-3 border-gray-200">심혈관 사망 위험 예측 (7.6년 추적 분석)</h4>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="col-span-1 bg-gray-50 p-4 rounded-lg">
+                        <p class="text-lg font-semibold text-gray-700">DL-FAS 낮은 군 (&lt;0.33)</p>
+                        <p class="text-4xl font-extrabold text-secondary-teal">기준 (HR 1.0)</p>
+                    </div>
+                    <div class="col-span-1 bg-gray-100 p-4 rounded-lg">
+                        <p class="text-lg font-semibold text-gray-700">DL-FAS 중간 군 (0.33–0.67)</p>
+                        <p class="text-4xl font-extrabold text-primary-blue">HR 2.94</p>
+                    </div>
+                    <div class="col-span-1 bg-red-50 p-4 rounded-lg border-2 border-red-500">
+                        <p class="text-lg font-semibold text-red-600">DL-FAS 높은 군 (&gt;0.67)</p>
+                        <p class="text-4xl font-extrabold text-red-700">HR 8.83</p>
+                    </div>
+                </div>
+
+                <p class="mt-6 text-xl text-center font-bold text-red-600">
+                    높은 DL-FAS 점수는 나이/FRS/기저질환 등을 보정한 후에도 <span class="text-primary-blue">독립적으로 심혈관 사망 위험 증가</span>를 나타냅니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- 4. 임상적 의의 및 기대효과 -->
+    <section id="implication" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-bold text-center mb-12 text-secondary-teal">
+                임상적 의의: 병원 검진 활용과 기대효과
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 비침습적 저비용 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-camera text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">비침습적 · 저비용 선별</h4>
+                    <p class="text-gray-600">안저촬영만으로 위험도 평가가 가능하여 검진센터에 쉽게 적용하고 반복 검진에 용이합니다.</p>
+                </div>
+                <!-- 2단계 전략 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-sitemap text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">효율적인 2단계 검진 전략</h4>
+                    <p class="text-gray-600">1단계 DL-FAS 선별 후, 고위험군에게만 초음파/CT 등 정밀 검사를 시행하여 검진 효율을 높입니다.</p>
+                </div>
+                <!-- 한계 보완 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-users-viewfinder text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">FRS 등 기존 한계 보완</h4>
+                    <p class="text-gray-600">FRS로 놓칠 수 있는 잠재적 고위험군을 정확히 재분류하여 독립적인 예측 정보를 제공합니다.</p>
+                </div>
+                <!-- 장기 모니터링 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-chart-line text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">장기 모니터링 도구</h4>
+                    <p class="text-gray-600">반복검사에 최적화되어 죽상경화 진행 및 위험을 연속적으로 추적하고, 치료 개입의 근거를 확보합니다.</p>
+                </div>
+                <!-- 중장년층 조기 선별 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-user-shield text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">중장년층 조기 선별</h4>
+                    <p class="text-gray-600">간단한 망막 촬영만으로 숨은 고위험군을 조기 발견하여 건강검진 항목에 부담 없이 포함 가능합니다.</p>
+                </div>
+                <!-- 서비스 품질 기여 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl shadow-md transition hover:shadow-xl">
+                    <i class="fas fa-hands-holding-child text-4xl text-primary-blue mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">건강 증진 기여</h4>
+                    <p class="text-gray-600">저비용·고효율의 새로운 평가 도구로, 검진센터의 예방의학 서비스 차별화에 기여합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg">DL-FAS: 심혈관질환 조기 발견의 새로운 기준</p>
+            <p class="mt-2 text-gray-400">&copy; 2025 Seoul National University Hospital Research Team. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Font Awesome Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+</body>
+</html>
